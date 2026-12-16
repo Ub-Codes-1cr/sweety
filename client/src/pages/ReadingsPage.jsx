@@ -29,6 +29,8 @@ export default function ReadingsPage() {
   const [value, setValue] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  // Contextual row menu state
+  const [menuOpenId, setMenuOpenId] = useState(null);
   // Inline edit state
   const [editingId, setEditingId] = useState(null);
   const [editValue, setEditValue] = useState('');
@@ -202,21 +204,42 @@ export default function ReadingsPage() {
                         {String(r.date ?? r.reading_date).slice(0, 10)} · {SLOT_LABELS[r.slot] || r.slot}
                       </span>
                     </div>
-                    <div className="row-actions">
+                    <div className="row-menu-wrap">
                       <button
                         type="button"
-                        className="btn-secondary"
-                        onClick={() => startEdit(r)}
+                        className="btn-secondary row-menu-trigger"
+                        aria-label="Reading actions"
+                        aria-expanded={menuOpenId === r.id}
+                        onClick={() => setMenuOpenId((prev) => (prev === r.id ? null : r.id))}
                       >
-                        Edit
+                        •••
                       </button>
-                      <button
-                        type="button"
-                        className="btn-danger"
-                        onClick={() => handleDelete(r.id)}
-                      >
-                        Delete
-                      </button>
+                      {menuOpenId === r.id && (
+                        <div className="row-menu" role="menu">
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="row-menu-item"
+                            onClick={() => {
+                              setMenuOpenId(null);
+                              startEdit(r);
+                            }}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="row-menu-item danger"
+                            onClick={() => {
+                              setMenuOpenId(null);
+                              handleDelete(r.id);
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
