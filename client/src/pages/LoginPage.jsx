@@ -55,6 +55,11 @@ export default function LoginPage() {
       <p className="muted">
         No account yet? <Link to="/register">Register</Link>
       </p>
+      <div className="empty-state" style={{ padding: '12px', textAlign: 'left' }}>
+        <span className="muted">
+          <strong>Test account:</strong> <code>live@sweety.app</code> / <code>test1234</code>
+        </span>
+      </div>
     </section>
   );
 }
