@@ -28,22 +28,27 @@ router.post('/register', async (req, res) => {
       .json({ error: { field: 'password', message: 'Password must be at least 8 characters.' } });
   }
 
-  const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
-  if (existing.rowCount > 0) {
-    return res
-      .status(409)
-      .json({ error: { field: 'email', message: 'An account with this email already exists.' } });
+  try {
+    const existing = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
+    if (existing.rowCount > 0) {
+      return res
+        .status(409)
+        .json({ error: { field: 'email', message: 'An account with this email already exists.' } });
+    }
+
+    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+    const result = await pool.query(
+      'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email',
+      [name, email, passwordHash]
+    );
+
+    const user = result.rows[0];
+    const token = signToken(user.id);
+    return res.status(201).json({ token, user });
+  } catch (err) {
+    console.error('Register error:', err);
+    return res.status(500).json({ error: { message: err.message || 'Registration failed.' } });
   }
-
-  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-  const result = await pool.query(
-    'INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email',
-    [name, email, passwordHash]
-  );
-
-  const user = result.rows[0];
-  const token = signToken(user.id);
-  return res.status(201).json({ token, user });
 });
 
 router.post('/login', async (req, res) => {
