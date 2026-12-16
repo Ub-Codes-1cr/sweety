@@ -8,7 +8,7 @@ const router = Router();
 const SALT_ROUNDS = 10;
 
 function signToken(userId) {
-  return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign({ userId }, process.env.JWT_SECRET || process.env.SUPABASE_JWT_SECRET, { expiresIn: '7d' });
 }
 
 router.post('/register', async (req, res) => {
