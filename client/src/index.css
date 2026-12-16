@@ -17,3 +17,22 @@
     transform: translateY(0);
   }
 }
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  dialog {
+    max-width: calc(100vw - 24px) !important;
+    margin: auto !important;
+    padding: 20px !important;
+  }
+}
