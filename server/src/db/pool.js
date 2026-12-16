@@ -3,8 +3,11 @@ import 'dotenv/config';
 
 const { Pool } = pg;
 
-const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-const isLocal = !connectionString || connectionString.includes('localhost') || connectionString.includes('127.0.0.1');
+const rawConnectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const isLocal = !rawConnectionString || rawConnectionString.includes('localhost') || rawConnectionString.includes('127.0.0.1');
+const connectionString = isLocal
+  ? rawConnectionString
+  : rawConnectionString.replace(/([?&])sslmode=[^&]*(&?)/, (_m, p1, p2) => (p2 ? p1 : ''));
 
 export const pool = new Pool({
   connectionString,
