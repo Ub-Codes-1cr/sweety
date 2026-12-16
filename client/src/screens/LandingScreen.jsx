@@ -60,27 +60,20 @@ export default function LandingScreen() {
       });
     }
 
-    if (loginForm) {
-      loginForm.addEventListener('submit', async (e) => {
+    const submitBtn = root.querySelector('#auth-submit-btn');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        const email = loginForm.querySelector('input[type="email"]')?.value?.trim() || '';
-        const password = loginForm.querySelector('input[type="password"]')?.value || '';
-        const errEl = loginForm.querySelector('[data-auth-error], .text-light-error');
-        if (errEl) errEl.textContent = '';
-        const endpoint = '/api/auth/register';
-        const name = loginForm.querySelector('input[name="name"], input[type="text"]')?.value?.trim() || 'Sweety User';
-        const payload = currentMode === 'register' ? { name, email, password } : { email, password };
-        try {
-          const data = await apiFetch(endpoint, {
-            method: 'POST',
-            body: JSON.stringify(payload),
-          });
-          setToken(data.token);
-          closeModal();
-          navigate('/today');
-        } catch (err) {
-          if (errEl) errEl.textContent = err.message;
-        }
+        closeModal();
+        navigate('/register');
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal();
+        navigate('/register');
       });
     }
 

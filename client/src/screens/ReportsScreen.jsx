@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch, setToken, getToken } from '../api.js';
+import ProfileMenu from '../components/ProfileMenu.jsx';
 
 export default function ReportsScreen() {
   const rootRef = useRef(null);
@@ -35,6 +36,7 @@ export default function ReportsScreen() {
 
   return (
     <div ref={rootRef}>
+      <ProfileMenu />
       <div className="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     {/* Shared App Shell Header */}
