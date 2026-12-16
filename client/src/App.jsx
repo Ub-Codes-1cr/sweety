@@ -1,8 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ReadingsPage from './pages/ReadingsPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -19,7 +20,14 @@ function Header() {
     <header className="app-header">
       <div className="header-brand">
         <strong>Sweety</strong>
-        <span className="muted">Blood Glucose Tracker</span>
+        <nav className="header-nav">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Readings
+          </NavLink>
+          <NavLink to="/reports" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Reports
+          </NavLink>
+        </nav>
       </div>
       <div className="header-actions">
         <span className="muted">{user.name}</span>
@@ -45,6 +53,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <ReadingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reports"
+              element={
+                <ProtectedRoute>
+                  <ReportsPage />
                 </ProtectedRoute>
               }
             />
