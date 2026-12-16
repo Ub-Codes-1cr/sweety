@@ -10,22 +10,28 @@ export default function LandingScreen() {
     const root = rootRef.current;
     if (!root) return;
 
-    const modal = root.querySelector('#auth-modal, [data-auth-modal], [role="dialog"]');
+    const modal = root.querySelector('#auth-modal');
     const openBtns = root.querySelectorAll('[data-open-auth]');
-    const closeBtns = root.querySelectorAll('[data-close-auth], [data-modal-close]');
+    const closeBtns = root.querySelectorAll('#auth-modal-close, [data-close-auth], [data-modal-close]');
     const loginTab = root.querySelector('[data-auth-tab="login"]');
-    const regTab = root.querySelector('[data-auth-tab="register"]');
+    const regTab = root.querySelector('[data-auth-tab="register"], [data-auth-tab="signup"]');
     const loginForm = root.querySelector('[data-auth-form="login"], #login-form, form');
     const regForm = root.querySelector('[data-auth-form="register"], #register-form');
+    let currentMode = 'login';
 
     function openModal(mode) {
-      if (modal) modal.removeAttribute('hidden');
-      if (mode === 'register' && regTab) regTab.click();
-      if (mode === 'login' && loginTab) loginTab.click();
+      currentMode = mode === 'signup' || mode === 'register' ? 'register' : 'login';
+      if (modal && typeof modal.showModal === 'function' && !modal.open) {
+        modal.showModal();
+      }
+      if (currentMode === 'register' && regTab) regTab.click();
+      if (currentMode === 'login' && loginTab) loginTab.click();
     }
 
     function closeModal() {
-      if (modal) modal.setAttribute('hidden', '');
+      if (modal && typeof modal.close === 'function' && modal.open) {
+        modal.close();
+      }
     }
 
     openBtns.forEach((btn) => {
@@ -40,12 +46,16 @@ export default function LandingScreen() {
         const password = loginForm.querySelector('input[type="password"]')?.value || '';
         const errEl = loginForm.querySelector('[data-auth-error], .text-light-error');
         if (errEl) errEl.textContent = '';
+        const endpoint = currentMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const name = loginForm.querySelector('input[name="name"], input[type="text"]')?.value?.trim() || 'Sweety User';
+        const payload = currentMode === 'register' ? { name, email, password } : { email, password };
         try {
-          const data = await apiFetch('/api/auth/login', {
+          const data = await apiFetch(endpoint, {
             method: 'POST',
-            body: JSON.stringify({ email, password }),
+            body: JSON.stringify(payload),
           });
           setToken(data.token);
+          closeModal();
           navigate('/today');
         } catch (err) {
           if (errEl) errEl.textContent = err.message;
