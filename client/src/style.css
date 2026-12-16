@@ -310,3 +310,70 @@ button:disabled {
   border-radius: var(--radius-row);
   corner-shape: superellipse(4);
 }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -16px 12px;
+  padding: 12px 16px;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease-out;
+}
+
+.app-header.scrolled {
+  border-bottom-color: var(--separator);
+}
+
+.header-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.scroll-sentinel {
+  height: 1px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.large-title {
+  margin: 0 0 16px;
+  transition: opacity 180ms ease-out, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.large-title.collapsed {
+  opacity: 0.35;
+  transform: translateY(-4px);
+}
+
+button,
+.nav-link {
+  touch-action: manipulation;
+  transition: transform 120ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+}
+
+button:active:not(:disabled),
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+  .nav-link:hover {
+    background: var(--fill-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header,
+  .large-title,
+  button,
+  .nav-link {
+    transition: none;
+  }
+}
