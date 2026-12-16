@@ -29,10 +29,8 @@ export default function LandingPage() {
           </Link>
         </div>
 
-        <div className="hero-mockup" aria-hidden="true">
-          <div className="mockup-pill">Morning · 105 mg/dL</div>
-          <div className="mockup-pill">After Breakfast · 132 mg/dL</div>
-          <div className="mockup-pill">After Lunch · 128 mg/dL</div>
+        <div className="hero-mockup">
+          <img src="/images/hero-glucose.jpg" alt="Sweety blood glucose tracker preview" className="hero-img" />
         </div>
       </section>
 
@@ -48,6 +46,7 @@ export default function LandingPage() {
           <p className="muted">Daily, monthly, and MTD averages calculated instantly.</p>
         </div>
         <div className="bento-card">
+          <img src="/images/feature-privacy.jpg" alt="Privacy-first security" className="bento-img" />
           <SFSymbol name="lock" size={24} />
           <h3>Privacy First</h3>
           <p className="muted">Your health data is encrypted and yours alone.</p>
