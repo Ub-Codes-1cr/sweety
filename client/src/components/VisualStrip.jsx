@@ -32,6 +32,11 @@ const IMAGES = [
   '/images/feature-clock.jpg',
   '/images/feature-chart.jpg',
   '/images/feature-export.jpg',
+  '/images/tile-moon.jpg',
+  '/images/tile-target.jpg',
+  '/images/tile-pills.jpg',
+  '/images/tile-calendar.jpg',
+  '/images/tile-droplet.jpg',
 ];
 
 export default function VisualStrip({ count = 25 }) {
