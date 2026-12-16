@@ -26,9 +26,17 @@ const LABELS = [
   'Data Ownership',
 ];
 
+const IMAGES = [
+  '/images/hero-glucose.jpg',
+  '/images/feature-privacy.jpg',
+  '/images/feature-clock.jpg',
+  '/images/feature-chart.jpg',
+  '/images/feature-export.jpg',
+];
+
 export default function VisualStrip({ count = 25 }) {
   const items = LABELS.slice(0, count).map((label, idx) => ({
-    src: idx % 2 === 0 ? '/images/hero-glucose.jpg' : '/images/feature-privacy.jpg',
+    src: IMAGES[idx % IMAGES.length],
     label,
   }));
 

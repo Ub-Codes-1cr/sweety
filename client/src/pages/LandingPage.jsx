@@ -37,13 +37,13 @@ export default function LandingPage() {
 
       <section className="bento-grid">
         <div className="bento-card">
-          <img src="/images/hero-glucose.jpg" alt="Smart Scheduling" className="bento-img" />
+          <img src="/images/feature-clock.jpg" alt="Smart Scheduling" className="bento-img" />
           <SFSymbol name="clock" size={24} />
           <h3>Smart Scheduling</h3>
           <p className="muted">4 daily slots. Gentle reminders. Never miss a reading.</p>
         </div>
         <div className="bento-card">
-          <img src="/images/hero-glucose.jpg" alt="Instant Reports" className="bento-img" />
+          <img src="/images/feature-chart.jpg" alt="Instant Reports" className="bento-img" />
           <SFSymbol name="chart" size={24} />
           <h3>Instant Reports</h3>
           <p className="muted">Daily, monthly, and MTD averages calculated instantly.</p>
@@ -55,7 +55,7 @@ export default function LandingPage() {
           <p className="muted">Your health data is encrypted and yours alone.</p>
         </div>
         <div className="bento-card">
-          <img src="/images/feature-privacy.jpg" alt="Built for Daily Clarity" className="bento-img" />
+          <img src="/images/feature-export.jpg" alt="Built for Daily Clarity" className="bento-img" />
           <SFSymbol name="drop" size={24} />
           <h3>Built for Daily Clarity</h3>
           <p className="muted">Log in 5 seconds, export CSVs for your doctor anytime.</p>
