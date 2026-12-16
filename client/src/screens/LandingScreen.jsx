@@ -39,6 +39,27 @@ export default function LandingScreen() {
     });
     closeBtns.forEach((btn) => btn.addEventListener('click', closeModal));
 
+    const loginBtn = root.querySelector('#auth-login-btn');
+    if (loginBtn && loginForm) {
+      loginBtn.addEventListener('click', async () => {
+        const email = loginForm.querySelector('input[type="email"]')?.value?.trim() || '';
+        const password = loginForm.querySelector('input[type="password"]')?.value || '';
+        const errEl = loginForm.querySelector('[data-auth-error], .text-light-error');
+        if (errEl) errEl.textContent = '';
+        try {
+          const data = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password }),
+          });
+          setToken(data.token);
+          closeModal();
+          navigate('/today');
+        } catch (err) {
+          if (errEl) errEl.textContent = err.message;
+        }
+      });
+    }
+
     if (loginForm) {
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -46,7 +67,7 @@ export default function LandingScreen() {
         const password = loginForm.querySelector('input[type="password"]')?.value || '';
         const errEl = loginForm.querySelector('[data-auth-error], .text-light-error');
         if (errEl) errEl.textContent = '';
-        const endpoint = currentMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const endpoint = '/api/auth/register';
         const name = loginForm.querySelector('input[name="name"], input[type="text"]')?.value?.trim() || 'Sweety User';
         const payload = currentMode === 'register' ? { name, email, password } : { email, password };
         try {
@@ -367,6 +388,10 @@ export default function LandingScreen() {
       </div>
 
       <p data-auth-error="" className="font-body text-body-sm text-light-error"></p>
+
+      <button id="auth-login-btn" type="button" className="inline-flex items-center justify-center min-h-2xl w-full px-lg py-sm mt-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-transform duration-state-change ease-state-change hover:scale-[1.01] hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span className="font-label text-label-lg" data-design-text-token="label-lg">Log in</span>
+      </button>
 
       <button id="auth-submit-btn" type="submit" className="inline-flex items-center justify-center min-h-2xl w-full px-lg py-sm mt-xs rounded-md bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:scale-[1.01] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
         <span className="font-label text-label-lg" data-design-text-token="label-lg">Create Free Account</span>
