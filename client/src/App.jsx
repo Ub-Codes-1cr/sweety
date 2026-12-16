@@ -1,8 +1,57 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import ReadingsPage from './pages/ReadingsPage.jsx';
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <p className="muted">Loading...</p>;
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function Header() {
+  const { user, logout } = useAuth();
+  if (!user) return null;
+
+  return (
+    <header className="app-header">
+      <div className="header-brand">
+        <strong>Sweety</strong>
+        <span className="muted">Blood Glucose Tracker</span>
+      </div>
+      <div className="header-actions">
+        <span className="muted">{user.name}</span>
+        <button type="button" className="btn-secondary" onClick={logout}>
+          Log out
+        </button>
+      </div>
+    </header>
+  );
+}
+
 export default function App() {
   return (
-    <main className="container">
-      <h1>Sweety</h1>
-      <p>Blood glucose tracker</p>
-    </main>
+    <AuthProvider>
+      <BrowserRouter>
+        <main className="container">
+          <Header />
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <ReadingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
