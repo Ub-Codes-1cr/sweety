@@ -91,3 +91,18 @@ npm test
 - **Auth token storage**: JWTs are stored in `localStorage` under `sweety_token`.
 - **Database choice**: Uses PostgreSQL with raw `pg` queries (no ORM) rather than MongoDB.
 - **Four-a-day & slot uniqueness**: Enforced directly in `schema.sql` via `CHECK (slot IN (...))`, `CHECK (value BETWEEN 40 AND 600)`, and `UNIQUE (user_id, reading_date, slot)`.
+
+## Build Time & Key Insights
+
+**Total Build Time:** ~6 to 6.5 hours across two sessions (Dec 14 & Dec 16, 2026).
+
+1. **Database-enforced invariants:** The 4-a-day cap, valid slot names, and `40–600 mg/dL` range are enforced directly in PostgreSQL (`schema.sql`) via `CHECK` and `UNIQUE (user_id, reading_date, slot)` constraints.
+2. **Same-origin API proxy:** Vite proxies `/api` to `http://localhost:4000` in development, while Vercel routes `/api/*` to `api/index.js` in production.
+3. **Serverless-safe auth:** Switched from native `bcrypt` to pure-JS `bcryptjs` so Vercel serverless functions bundle cleanly without native C++ builds.
+4. **Supabase SSL handling:** Stripped `?sslmode=require` from `POSTGRES_URL` in `pool.js` so `ssl: { rejectUnauthorized: false }` applies cleanly on Vercel.
+5. **Ownership on every route:** Every reading `PUT` and `DELETE` scopes the query by `WHERE id = $1 AND user_id = $2`, returning `404` for unauthorized access.
+6. **Accurate date math:** Report ranges (`daily`, `mtd`, `monthly`) use plain `YYYY-MM-DD` calendar dates and handle January-to-December year rollovers.
+7. **Monolith-to-React refactor:** Replaced a 10.77 MB concatenated HTML file with React 18, `react-router-dom` v6, and compiled Tailwind CSS (`0.92 kB` built `index.html`).
+8. **Local static assets:** Extracted all base64 PNGs and external `lh3.googleusercontent.com` images into `client/public/img/` for fast, reliable loading.
+9. **Automated test coverage:** `node --test` + `supertest` cover reading validation, report range math, and route ownership (`7/7` passing).
+10. **Live deployment:** Hosted at `https://sweety-kenpath.vercel.app` backed by Supabase PostgreSQL.
