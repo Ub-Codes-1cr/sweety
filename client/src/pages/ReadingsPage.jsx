@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../api.js';
+import BottomSheet from '../components/BottomSheet.jsx';
+import SFSymbol from '../components/SFSymbol.jsx';
+import { useToast } from '../components/GlobalToast.jsx';
 
 const SLOTS = [
   { value: 'morning', label: 'Morning' },
@@ -19,9 +22,11 @@ function todayISO() {
 }
 
 export default function ReadingsPage() {
+  const { showToast } = useToast();
   const [readings, setReadings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   // Add form state
   const [readingDate, setReadingDate] = useState(todayISO);
@@ -68,6 +73,8 @@ export default function ReadingsPage() {
       });
       setReadings((prev) => [data.reading, ...prev]);
       setValue('');
+      setSheetOpen(false);
+      showToast('Reading Saved');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -111,12 +118,22 @@ export default function ReadingsPage() {
     }
   }
 
+  const nextSlot = SLOTS.find(
+    (s) => !readings.some((r) => String(r.date ?? r.reading_date).slice(0, 10) === todayISO() && r.slot === s.value)
+  );
+
   return (
     <div className="stack-lg">
-      <section className="card">
-        <h2>Log a reading</h2>
+      <div className="live-activity-banner">
+        <SFSymbol name="clock" size={16} />
+        <span>
+          {nextSlot ? `Next reading due: ${nextSlot.label}` : 'All 4 readings logged for today'}
+        </span>
+      </div>
+
+      <BottomSheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Log a reading">
         {error && <p className="error-banner">{error}</p>}
-        <form onSubmit={handleAdd} className="reading-form">
+        <form onSubmit={handleAdd} className="stack">
           <label className="field">
             <span>Date</span>
             <input
@@ -152,7 +169,19 @@ export default function ReadingsPage() {
             {submitting ? 'Saving...' : 'Save reading'}
           </button>
         </form>
-      </section>
+      </BottomSheet>
+
+      <button
+        type="button"
+        className="fab-add"
+        aria-label="Log a reading"
+        onClick={() => {
+          setError('');
+          setSheetOpen(true);
+        }}
+      >
+        <SFSymbol name="plus" size={22} />
+      </button>
 
       <section className="card">
         <h2>Your readings</h2>

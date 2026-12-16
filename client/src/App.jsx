@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { ToastProvider } from './components/GlobalToast.jsx';
+import SFSymbol from './components/SFSymbol.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ReadingsPage from './pages/ReadingsPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
+import StandByPage from './pages/StandByPage.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -62,13 +66,14 @@ function AppShell() {
   return (
     <main className="container">
       <Header scrolled={scrolled} pageTitle={pageTitle} />
-      {user && (
+      {user && pathname !== '/standby' && pathname !== '/welcome' && (
         <>
           <div ref={sentinelRef} className="scroll-sentinel" aria-hidden="true" />
           <h1 className={scrolled ? 'large-title collapsed' : 'large-title'}>{pageTitle}</h1>
         </>
       )}
       <Routes>
+        <Route path="/welcome" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route
@@ -87,8 +92,32 @@ function AppShell() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/standby"
+          element={
+            <ProtectedRoute>
+              <StandByPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {user && pathname !== '/standby' && pathname !== '/welcome' && (
+        <nav className="floating-tab-bar" aria-label="Mobile navigation">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'tab-item active' : 'tab-item')}>
+            <SFSymbol name="drop" size={20} />
+            <span>Readings</span>
+          </NavLink>
+          <NavLink to="/reports" className={({ isActive }) => (isActive ? 'tab-item active' : 'tab-item')}>
+            <SFSymbol name="chart" size={20} />
+            <span>Reports</span>
+          </NavLink>
+          <NavLink to="/standby" className={({ isActive }) => (isActive ? 'tab-item active' : 'tab-item')}>
+            <SFSymbol name="moon" size={20} />
+            <span>StandBy</span>
+          </NavLink>
+        </nav>
+      )}
     </main>
   );
 }
@@ -96,9 +125,11 @@ function AppShell() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
+      <ToastProvider>
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </ToastProvider>
     </AuthProvider>
   );
 }

@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../api.js';
+import BottomSheet from '../components/BottomSheet.jsx';
+import SFSymbol from '../components/SFSymbol.jsx';
+import { useToast } from '../components/GlobalToast.jsx';
 
 const TABS = [
   { type: 'daily', label: 'Daily' },
@@ -16,11 +19,14 @@ function todayISO() {
 }
 
 export default function ReportsPage() {
+  const { showToast } = useToast();
   const [type, setType] = useState('daily');
   const [date, setDate] = useState(todayISO);
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,24 +111,91 @@ export default function ReportsPage() {
               </div>
             </div>
 
+            <div className="report-actions-bar">
+              <div className="search-bar">
+                <SFSymbol name="search" size={16} />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search by slot or date"
+                  aria-label="Search readings"
+                />
+              </div>
+              <button type="button" className="btn-secondary" onClick={() => setShareOpen(true)}>
+                <SFSymbol name="share" size={16} /> Export
+              </button>
+            </div>
+
             {report.count === 0 ? (
               <div className="empty-state">
                 <p className="muted">No readings recorded for this period.</p>
               </div>
             ) : (
               <ul className="reading-list">
-                {report.readings.map((r) => (
-                  <li key={r.id} className="reading-row">
-                    <div className="reading-info">
-                      <strong>{r.value} mg/dL</strong>
-                      <span className="muted">
-                        {r.date} · {r.slotLabel || r.slot}
-                      </span>
-                    </div>
-                  </li>
-                ))}
+                {report.readings
+                  .filter((r) => {
+                    if (!query.trim()) return true;
+                    const q = query.toLowerCase();
+                    return (
+                      r.date.toLowerCase().includes(q) ||
+                      (r.slotLabel || r.slot).toLowerCase().includes(q) ||
+                      String(r.value).includes(q)
+                    );
+                  })
+                  .map((r) => (
+                    <li key={r.id} className="reading-row">
+                      <div className="reading-info">
+                        <strong>{r.value} mg/dL</strong>
+                        <span className="muted">
+                          {r.date} · {r.slotLabel || r.slot}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
               </ul>
             )}
+
+            <BottomSheet open={shareOpen} onClose={() => setShareOpen(false)} title="Export Report">
+              <div className="stack">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const csv = ['date,slot,value', ...report.readings.map((r) => `${r.date},${r.slot},${r.value}`)].join('\n');
+                    navigator.clipboard?.writeText(csv);
+                    setShareOpen(false);
+                    showToast('CSV Copied');
+                  }}
+                >
+                  Copy CSV
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({
+                        title: 'Sweety Glucose Report',
+                        text: `Sweety (${report.from} to ${report.to}): ${report.count} readings, avg ${report.average ?? '—'} mg/dL`,
+                      });
+                    }
+                    setShareOpen(false);
+                  }}
+                >
+                  Share Summary
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    setShareOpen(false);
+                    window.print();
+                  }}
+                >
+                  Print / Save PDF
+                </button>
+              </div>
+            </BottomSheet>
           </>
         ) : null}
       </section>
