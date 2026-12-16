@@ -59,7 +59,7 @@ export default function ReadingsPage() {
       const data = await apiFetch('/api/readings', {
         method: 'POST',
         body: JSON.stringify({
-          reading_date: readingDate,
+          date: readingDate,
           slot,
           value: Number(value),
         }),
@@ -75,7 +75,7 @@ export default function ReadingsPage() {
 
   function startEdit(r) {
     setEditingId(r.id);
-    setEditDate(String(r.reading_date).slice(0, 10));
+    setEditDate(String(r.date ?? r.reading_date).slice(0, 10));
     setEditSlot(r.slot);
     setEditValue(String(r.value));
     setError('');
@@ -87,7 +87,7 @@ export default function ReadingsPage() {
       const data = await apiFetch(`/api/readings/${id}`, {
         method: 'PUT',
         body: JSON.stringify({
-          reading_date: editDate,
+          date: editDate,
           slot: editSlot,
           value: Number(editValue),
         }),
@@ -199,7 +199,7 @@ export default function ReadingsPage() {
                     <div className="reading-info">
                       <strong>{r.value} mg/dL</strong>
                       <span className="muted">
-                        {String(r.reading_date).slice(0, 10)} · {SLOT_LABELS[r.slot] || r.slot}
+                        {String(r.date ?? r.reading_date).slice(0, 10)} · {SLOT_LABELS[r.slot] || r.slot}
                       </span>
                     </div>
                     <div className="row-actions">
