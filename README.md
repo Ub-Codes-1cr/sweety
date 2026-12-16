@@ -1,6 +1,13 @@
 # Sweety — Blood Glucose Tracker
 
-A full-stack blood glucose tracker built with **Node.js, Express, PostgreSQL, and React (Vite)**.
+A full-stack blood glucose tracker built with **Node.js, Express, PostgreSQL, and React 18 (Vite + Tailwind CSS)**.
+
+### Frontend Structure (`client/`)
+- `client/src/screens/LandingScreen.jsx` (`/`) — Landing page with login & registration modal (`POST /api/auth/login`, `POST /api/auth/register`)
+- `client/src/screens/TodayScreen.jsx` (`/today`) — Daily readings (`GET/POST/PUT/DELETE /api/readings`)
+- `client/src/screens/ReportsScreen.jsx` (`/reports`) — Daily, month-to-date, and monthly reports (`GET /api/reports`)
+- `client/src/screens/ScheduleScreen.jsx` (`/schedule`) — Reminder & privacy preferences (stored in `localStorage`)
+- `client/public/img/` — Local static images served directly (no base64 or external hotlinks)
 
 ## Prerequisites
 
