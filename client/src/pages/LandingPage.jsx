@@ -2,11 +2,6 @@ import { Link } from 'react-router-dom';
 import SFSymbol from '../components/SFSymbol.jsx';
 import VisualStrip from '../components/VisualStrip.jsx';
 
-function cardImg(label, color) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.16"/><stop offset="100%" stop-color="${color}" stop-opacity="0.04"/></linearGradient></defs><rect width="400" height="200" rx="20" fill="url(#g)"/><circle cx="200" cy="86" r="34" fill="${color}" fill-opacity="0.16"/><path d="M200 64c-9 11-16 20-16 28a16 16 0 0 0 32 0c0-8-7-17-16-28z" fill="${color}"/><text x="200" y="156" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="18" font-weight="700" fill="${color}">${label}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
 const MARQUEE_TEXT =
   '4 daily slots · Instant reports · Privacy-first · Built for daily clarity · Zero clutter · ';
 
@@ -42,13 +37,13 @@ export default function LandingPage() {
 
       <section className="bento-grid">
         <div className="bento-card">
-          <img src={cardImg('4 Daily Slots', '#007aff')} alt="Smart Scheduling" className="bento-img" />
+          <img src="/images/hero-glucose.jpg" alt="Smart Scheduling" className="bento-img" />
           <SFSymbol name="clock" size={24} />
           <h3>Smart Scheduling</h3>
           <p className="muted">4 daily slots. Gentle reminders. Never miss a reading.</p>
         </div>
         <div className="bento-card">
-          <img src={cardImg('Instant Reports', '#34c759')} alt="Instant Reports" className="bento-img" />
+          <img src="/images/hero-glucose.jpg" alt="Instant Reports" className="bento-img" />
           <SFSymbol name="chart" size={24} />
           <h3>Instant Reports</h3>
           <p className="muted">Daily, monthly, and MTD averages calculated instantly.</p>
@@ -60,7 +55,7 @@ export default function LandingPage() {
           <p className="muted">Your health data is encrypted and yours alone.</p>
         </div>
         <div className="bento-card">
-          <img src={cardImg('5-Second Log', '#5856d6')} alt="Built for Daily Clarity" className="bento-img" />
+          <img src="/images/feature-privacy.jpg" alt="Built for Daily Clarity" className="bento-img" />
           <SFSymbol name="drop" size={24} />
           <h3>Built for Daily Clarity</h3>
           <p className="muted">Log in 5 seconds, export CSVs for your doctor anytime.</p>
