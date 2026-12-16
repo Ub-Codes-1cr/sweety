@@ -47,14 +47,18 @@ export default function ReportsPage() {
     <div className="stack-lg">
       <section className="card stack">
         <div className="report-controls">
-          <div className="tabs" role="tablist" aria-label="Report range">
+          <div className="segmented-control" role="group" aria-label="Report range">
+            <div
+              className="segmented-thumb"
+              style={{ transform: `translateX(${TABS.findIndex((t) => t.type === type) * 100}%)` }}
+              aria-hidden="true"
+            />
             {TABS.map((t) => (
               <button
                 key={t.type}
                 type="button"
-                role="tab"
-                aria-selected={type === t.type}
-                className={type === t.type ? 'tab-btn active' : 'tab-btn'}
+                aria-pressed={type === t.type}
+                className={type === t.type ? 'segmented-btn active' : 'segmented-btn'}
                 onClick={() => setType(t.type)}
               >
                 {t.label}
