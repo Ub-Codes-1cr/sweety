@@ -1,18 +1,28 @@
 import { Link } from 'react-router-dom';
 import SFSymbol from '../components/SFSymbol.jsx';
 
+const MARQUEE_TEXT =
+  '4 daily slots · Instant reports · Privacy-first · Built for daily clarity · Zero clutter · ';
+
 export default function LandingPage() {
   return (
     <div className="landing">
+      <div className="marquee-wrap" aria-hidden="true">
+        <div className="marquee-track">
+          <span>{MARQUEE_TEXT.repeat(3)}</span>
+          <span>{MARQUEE_TEXT.repeat(3)}</span>
+        </div>
+      </div>
+
       <section className="hero">
-        <span className="hero-eyebrow">NEW</span>
+        <span className="hero-eyebrow">SWEETY · BLOOD GLUCOSE TRACKER</span>
         <h1 className="hero-title">Master your metabolic health.</h1>
         <p className="hero-sub">
           Track, analyze, and understand your blood glucose with a beautifully simple, privacy-first experience.
         </p>
         <div className="hero-cta">
           <Link to="/register" className="btn-primary-link">
-            Start Tracking Free
+            Claim Early Access
           </Link>
           <Link to="/login" className="btn-text-link">
             Log in &rsaquo;
@@ -43,25 +53,26 @@ export default function LandingPage() {
           <p className="muted">Your health data is encrypted and yours alone.</p>
         </div>
         <div className="bento-card">
-          <SFSymbol name="moon" size={24} />
-          <h3>Dark Mode</h3>
-          <p className="muted">Easy on the eyes, day or night.</p>
+          <SFSymbol name="drop" size={24} />
+          <h3>Built for Daily Clarity</h3>
+          <p className="muted">Log in 5 seconds, export CSVs for your doctor anytime.</p>
         </div>
       </section>
 
-      <section className="trust-section">
-        <p className="muted">Trusted by individuals managing their health daily · Secure with Supabase</p>
-      </section>
-
-      <section className="final-cta">
-        <h2>Ready to take control?</h2>
+      <section className="founding-card">
+        <span className="founding-badge">FIRST 10 FOUNDING MEMBERS</span>
+        <h2>Be one of the first 10 people on Sweety.</h2>
+        <p className="muted">
+          Free forever for founding members — includes unlimited daily logs, instant MTD &amp; monthly reports, and CSV export.
+        </p>
         <Link to="/register" className="btn-primary-link">
           Create Free Account
         </Link>
-        <footer className="landing-footer">
-          <span className="muted">Designed with Apple HIG principles · Sweety</span>
-        </footer>
       </section>
+
+      <footer className="landing-footer">
+        <span className="muted">sweety · Designed with Apple HIG principles</span>
+      </footer>
     </div>
   );
 }

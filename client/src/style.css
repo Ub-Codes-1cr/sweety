@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: #f2f2f7;
   --surface: #ffffff;
@@ -28,22 +28,7 @@
   --text-caption: clamp(0.6875rem, 0.67rem + 0.05vw, 0.75rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --surface-elevated: #2c2c2e;
-    --header-bg: rgba(0, 0, 0, 0.78);
-    --label: #f2f2f7;
-    --label-secondary: #98989f;
-    --separator: rgba(235, 235, 245, 0.18);
-    --fill-secondary: rgba(120, 120, 128, 0.24);
-    --accent: #0a84ff;
-    --accent-soft: rgba(10, 132, 255, 0.18);
-    --danger: #ff453a;
-    --danger-soft: rgba(255, 69, 58, 0.2);
-  }
-}
+/* Light mode is default */
 
 *,
 *::before,
@@ -53,7 +38,7 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-stack, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
   font-size: var(--text-body);
   line-height: 1.45;
   color: var(--label);
@@ -823,4 +808,70 @@ button:active:not(:disabled),
 
 .landing-footer {
   margin-top: 16px;
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
+  padding: 12px 0;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+  font-size: var(--text-footnote);
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-img,
+.bento-img {
+  width: 100%;
+  max-width: 340px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.bento-img {
+  max-width: 100%;
+  height: 140px;
+  margin-bottom: 8px;
+}
+
+.founding-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.founding-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }

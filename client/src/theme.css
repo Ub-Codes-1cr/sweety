@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg-primary: #ffffff;
   --bg-secondary: #f2f2f7;
@@ -10,7 +10,7 @@
   --danger: #ff3b30;
   --success: #34c759;
 
-  --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-stack: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --blur-bg: rgba(255, 255, 255, 0.75);
   --backdrop-filter: blur(20px) saturate(180%);
@@ -21,16 +21,7 @@
   --radius-lg: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #000000;
-    --bg-secondary: #1c1c1e;
-    --bg-tertiary: #2c2c2e;
-    --text-primary: #ffffff;
-    --text-secondary: rgba(235, 235, 245, 0.6);
-    --blur-bg: rgba(30, 30, 30, 0.75);
-  }
-}
+/* Light mode is default */
 
 :focus-visible {
   outline: 2px solid var(--accent);
