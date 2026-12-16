@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SFSymbol from '../components/SFSymbol.jsx';
+import VisualStrip from '../components/VisualStrip.jsx';
 
 const MARQUEE_TEXT =
   '4 daily slots · Instant reports · Privacy-first · Built for daily clarity · Zero clutter · ';
@@ -68,6 +69,8 @@ export default function LandingPage() {
           Create Free Account
         </Link>
       </section>
+
+      <VisualStrip />
 
       <footer className="landing-footer">
         <span className="muted">sweety · Designed with Apple HIG principles</span>

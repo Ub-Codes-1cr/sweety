@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import VisualStrip from '../components/VisualStrip.jsx';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -55,6 +56,7 @@ export default function LoginPage() {
       <p className="muted">
         No account yet? <Link to="/register">Register</Link>
       </p>
+      <VisualStrip />
     </section>
   );
 }

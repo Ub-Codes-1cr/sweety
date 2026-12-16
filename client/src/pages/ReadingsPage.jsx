@@ -3,6 +3,7 @@ import { apiFetch } from '../api.js';
 import BottomSheet from '../components/BottomSheet.jsx';
 import SFSymbol from '../components/SFSymbol.jsx';
 import { useToast } from '../components/GlobalToast.jsx';
+import VisualStrip from '../components/VisualStrip.jsx';
 
 const SLOTS = [
   { value: 'morning', label: 'Morning' },
@@ -277,6 +278,7 @@ export default function ReadingsPage() {
           </ul>
         )}
       </section>
+      <VisualStrip />
     </div>
   );
 }

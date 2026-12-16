@@ -3,6 +3,7 @@ import { apiFetch } from '../api.js';
 import BottomSheet from '../components/BottomSheet.jsx';
 import SFSymbol from '../components/SFSymbol.jsx';
 import { useToast } from '../components/GlobalToast.jsx';
+import VisualStrip from '../components/VisualStrip.jsx';
 
 const TABS = [
   { type: 'daily', label: 'Daily' },
@@ -199,6 +200,7 @@ export default function ReportsPage() {
           </>
         ) : null}
       </section>
+      <VisualStrip />
     </div>
   );
 }
