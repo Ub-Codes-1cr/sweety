@@ -352,14 +352,8 @@ export default function LandingScreen() {
     </header>
 
     <form id="auth-form" className="flex flex-col gap-md">
-      <button type="button" id="google-signin-btn" className="inline-flex items-center justify-center gap-sm min-h-2xl w-full px-lg py-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-        <span className="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
-      </button>
-
-      <div className="flex items-center gap-md py-xs" aria-hidden="true">
-        <span className="h-px flex-1 bg-light-outline-variant"></span>
-        <span className="font-label text-label-sm text-light-outline">or</span>
-        <span className="h-px flex-1 bg-light-outline-variant"></span>
+      <div className="rounded-md bg-light-primary-container px-md py-sm text-body-sm text-light-on-primary-container">
+        <strong>Test credentials:</strong> <code>live@sweety.app</code> / <code>test1234</code>
       </div>
 
       <div className="flex flex-col gap-xs">
@@ -371,6 +365,8 @@ export default function LandingScreen() {
         <label htmlFor="auth-password" className="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
         <input id="auth-password" type="password" required autocomplete="current-password" placeholder="At least 8 characters" className="min-h-2xl w-full rounded-md border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary" />
       </div>
+
+      <p data-auth-error="" className="font-body text-body-sm text-light-error"></p>
 
       <button id="auth-submit-btn" type="submit" className="inline-flex items-center justify-center min-h-2xl w-full px-lg py-sm mt-xs rounded-md bg-light-primary text-light-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:scale-[1.01] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
         <span className="font-label text-label-lg" data-design-text-token="label-lg">Create Free Account</span>
